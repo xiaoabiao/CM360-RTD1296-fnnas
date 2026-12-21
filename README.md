@@ -3,7 +3,7 @@
 **把小睿 CM360（Realtek RTD1296）NAS 盒子刷成飞牛 fnOS 的完整板级支持包：可一键线刷的镜像 + 可复现的构建链 + 实测过的救砖路线。**
 
 [![Release](https://img.shields.io/github/v/release/xiaoabiao/CM360-RTD1296-fnnas?label=最新刷机镜像)](https://github.com/xiaoabiao/CM360-RTD1296-fnnas/releases/latest)
-[![License](https://img.shields.io/badge/license-GPL--2.0--only-blue.svg)](#许可)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 > 板子：4×Cortex-A53 / 2 GiB DDR4 / 8 GiB eMMC / 双 SATA / 千兆网口 / 串口 UART0 @115200
 > 系统：**fnOS 1.2.0302** + 自编译 **Linux 6.6.54**（板级 DTS + 6 个内核补丁 + fnOS 1.2 私有 ABI 兼容层）
@@ -307,7 +307,7 @@ runner 用 `/mnt`（约 65 GB 临时盘，全程约 35–50 分钟、上限 120 
 
 ## 许可
 
-GPL-2.0-only。内核补丁源自 Linux 内核（GPL-2.0），本仓库其余部分同许可。
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)（内核补丁源自 Linux 内核，相关内核部分仍遵循上游 GPL-2.0）。
 第三方文档引用在 `docs/reports/` 中注明来源。
 **本仓库的代码与文档不包含厂商版权物**（原厂固件、fnOS 官方镜像、`kylin_usb_mp_tools`）。
 Release 里的 rootfs 镜像（p2）源自官方 fnOS ARM 镜像，版权归 fnOS 所有，请自行确认使用与分发授权。
