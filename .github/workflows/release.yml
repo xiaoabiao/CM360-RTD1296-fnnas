@@ -78,7 +78,7 @@ jobs:
           set -e
           mkdir -p "$OUT"
           ARGS=(--out "$OUT" --work "$WORK" --version "${{ steps.meta.outputs.version }}")
-          URL='${{ inputs.fnos_image_url }}'
+          URL='${{ inputs.fnos_image_url || vars.FNOS_IMAGE_URL }}'
           if [ -n "$URL" ]; then
             echo "== 官方镜像直链已提供，将构建 p2 与完整线刷包 =="
             echo "   ⚠️ fnOS rootfs 属 fnOS 版权物：仅当你确认有权分发时才设置 release_tag 公开发布"
