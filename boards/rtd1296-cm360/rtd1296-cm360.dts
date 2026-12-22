@@ -539,6 +539,8 @@
 		 *   故用原厂值 0x00002070。
 		 */
 		led-cfg = <0x00002070>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&etn_led_pins>;
 		status = "okay";
 	};
 };
@@ -974,6 +976,11 @@
 			pins = "nat_led_1";
 			function = "pwm_1";
 		};
+
+		etn_led_pins: etn-led-pins {
+			pins = "etn_led_link", "etn_led_rxtx";
+			function = "etn_led";
+		};
 	};
 
 	/* ═══════════════════════════════════════════════════════════════════
@@ -1011,9 +1018,9 @@
 	 *   （sensor.c 里先 of_find_property 判断），故这里不写。
 	 * ⇒ 起来后 /sys/class/thermal/thermal_zone0/temp 可读（毫摄氏度）。
 	 */
-	thermal: thermal-sensor@1d100 {
+	thermal: thermal-sensor@1d150 {
 		compatible = "realtek,rtd129x-thermal-sensor";
-		reg = <0x1d100 0x70>;
+		reg = <0x1d150 0x20>;
 		#thermal-sensor-cells = <0>;
 		status = "okay";
 	};

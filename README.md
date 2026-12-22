@@ -37,14 +37,14 @@
 |---|:---:|---|
 | **基础系统**（四核 SMP / 2G 内存 / GIC / 串口 UART0 / 看门狗 / `reboot`） | ✅ | 独立从 eMMC 启动，不依赖 TFTP 或 SATA |
 | **eMMC（HS200 7.28 GiB） & 双盘 SATA（6 Gbps）** | ✅ | `rtkemmc` + `ahci_rtk`，双盘稳定 6.0 Gbps |
-| **千兆网卡（`eth0` 原生 GMAC）** | ✅ | `r8169soc`，满速稳定、0 丢包 |
+| **千兆网卡（`eth0` 原生 GMAC + 网口灯）** | ✅ | `r8169soc` + `etn_led_pins`（`etn_led_link`/`etn_led_rxtx`），满速稳定、网口灯正常闪烁 |
 | **存储空间（btrfs / ext4 / RAID / LVM / ZFS）** | ✅ | 新建 **btrfs** 与 **ext4** 存储空间均可**直接挂载**，无需重启；支持 OpenZFS 2.4.1 |
 | **面板文件管理（上传 / 共享文件夹 / FTP / SMB / 回收站）** | ✅ | 已内置 `trim-compat` 兼容层，开箱即用 |
 | **硬件 PWM 风扇调速** | ✅ | 修正 ISO pinmux 基址 `0x98007300`（`nat_led_1` → `pwm3-1`），原生 `/sys/.../duty_rate3`（`0`~`99`）全段可调 |
 | **飞牛桌面风扇调速应用（`cm360-fan.fpk`）** | ✅ | 飞牛桌面原生窗口（`iframe`），支持手动调速、SMART 硬盘温度监控（不唤醒休眠盘）及可视化拖拽曲线 |
 | **USB-A ×2 & Type-C** | ✅ | USB 3.0 / 2.0 均正常识别移动硬盘与 U 盘 |
 | **盘位指示灯（HDD LED ×2）** | ✅ | `cm360-hdd-led` 守护：在位常亮 / 读写闪烁 / 无盘熄灭 |
-| **SoC 内部温度传感器** | ⚠️ | 驱动已加载，当前板端读数恒为 `0`（风扇自动温控已改用硬盘 SMART 温度） |
+| **SoC 内部温度传感器** | ✅ | 修正寄存器基址为 `0x9801d150`，`/sys/class/thermal/thermal_zone0/temp` 实时可读（约 55~60°C） |
 
 ---
 
@@ -99,7 +99,10 @@ sudo appcenter-cli install-fpk cm360-fan.fpk --volume 1
    - 修复内核补丁 `0008-ext4-accept-fnos-mount-options.patch` 中 `Opt_trimacl`/`Opt_trimafs` 分支误用 `break;` 导致 `ext4_parse_param()` 触发 `WARN_ON` 并拒绝挂载的问题（改为 `return 0;`）。
 2. **硬件 PWM3 风扇调速完全打通**：
    - 修复 `rtd1296-cm360.dts` 中 `realtek,rtd1295-iso-pinctrl` 基址错误（从 `0x1a000` 修正为正确的 ISO pinmux 基址 `0x7300`），将 `nat_led_1`（`iso_gpio_30`）正确复用为 `pwm_1`（`pwm3-1`），并移除 `usb_port1` 上冗余的 `iso_gpio 31` 供电定义。
-3. **新增飞牛桌面风扇调速应用 `cm360-fan.fpk`**。
+3. **修复 SoC 内部温度传感器 & 网卡指示灯**：
+   - 修正 `rtd1296-cm360.dts` 中 `thermal-sensor` 寄存器基址（`0x1d100` → `0x1d150`），`/sys/class/thermal/thermal_zone0/temp` 恢复实时温度读数；
+   - 在 `pinctrl@7300` 中新增 `etn_led_pins`（`etn_led_link` / `etn_led_rxtx`）并绑定到 `r8169soc@16000`，恢复网口连接与读写指示灯。
+4. **新增飞牛桌面风扇调速应用 `cm360-fan.fpk`**。
 
 ---
 
