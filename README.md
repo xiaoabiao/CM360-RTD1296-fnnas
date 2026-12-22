@@ -141,7 +141,19 @@ DTB_ONLY=1 ./scripts/build-kernel.sh
 
 ---
 
+## 交流群
+
+<img width="700" height="900" alt="357ee3153b5a5f72c8b16e9b9f9d008a" src="https://github.com/user-attachments/assets/644433a0-0d62-44db-9963-93a84c616131" />
+
+---
+
+## 如果您觉得项目对您有帮助，麻烦打赏一点AI Token费用，最近面临失业已经付不起AI使用费
+
+<img width="600" height="800" alt="二合一收款码_1791190303167" src="https://github.com/user-attachments/assets/d25f97e8-51ea-41d5-9715-3da3d20b2d59" />
+
+---
+
 ## 致谢与许可
 
-- 本项目基于 [MITNC-1.0](LICENSE) 协议开源（允许个人学习与非商业使用）。
+- 本项目基于 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) 协议开源（内核补丁源自 Linux 内核，相关内核部分仍遵循上游 GPL-2.0）。
 - 详细开发历程与逆向笔记见 [`CHANGELOG.md`](CHANGELOG.md) 与 [`docs/`](docs/) 目录。
