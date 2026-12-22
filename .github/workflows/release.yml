@@ -78,7 +78,7 @@ jobs:
           set -e
           mkdir -p "$OUT"
           ARGS=(--out "$OUT" --work "$WORK" --version "${{ steps.meta.outputs.version }}")
-          URL='${{ inputs.fnos_image_url || vars.FNOS_IMAGE_URL }}'
+          URL="${{ inputs.fnos_image_url || vars.FNOS_IMAGE_URL || 'https://iso.liveupdate.fnnas.com/arm/image/1.2.1011/onethingcloud-oes/fnos_Mainland-PE_arm_1.2.1011_onethingcloud-oes_3138.img.gz?sign=b6e5b7f577be9fb448d40631b6a5c254&t=1797955186' }}"
           if [ -n "$URL" ]; then
             echo "== 官方镜像直链已提供，将构建 p2 与完整线刷包 =="
             echo "   ⚠️ fnOS rootfs 属 fnOS 版权物：仅当你确认有权分发时才设置 release_tag 公开发布"
