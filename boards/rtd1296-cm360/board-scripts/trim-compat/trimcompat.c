@@ -399,7 +399,7 @@ int faccessat(int dirfd, const char *pathname, int mode, int flags)
         struct stat a, b;
         char up[PATH_MAX];
         if (!path || lstat(path, &a) < 0)
-            return -EINVAL;
+            return 0;
         snprintf(up, sizeof(up), "%s/..", path);
         if (lstat(up, &b) < 0)
             return 0;

@@ -30,7 +30,7 @@ index 46c4f7504..151cbfdde 100644
 +		case Opt_trimacl:
 +		case Opt_trimafs:
 +			ext4_msg(NULL, KERN_INFO, "accepting fnOS option (ACL extension not implemented)");
-+			break;
++			return 0;
  #ifdef CONFIG_QUOTA
  	case Opt_usrjquota:
  		if (!*param->string)

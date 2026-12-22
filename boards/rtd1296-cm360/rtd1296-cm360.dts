@@ -925,6 +925,8 @@
 		compatible = "realtek,rtk-pwm";
 		reg = <0x70d0 0x0c>;
 		#pwm-cells = <2>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&pwm3_pins>;
 		status = "okay";
 
 		/* ★ 2026-10-26 起【移除】 PWM→引脚的 mux，原因：
@@ -933,13 +935,12 @@
 		 *   即 iso_gpio_21 / 26 是两颗**盘位指示灯**，不是风扇 PWM 引脚；
 		 *   且原厂 rtk_fan 节点本身 status="disabled"（DSM 里风扇走硬件自动）。
 		 *   若继续把 iso_gpio_21 mux 成 pwm_0，指示灯就被 PWM 抢占、永远不亮。
-		 *   pwm 寄存器配置仍保留（rtk_fan 的 pwm_config 还能写），只是不占引脚。
-		 *   ⇒ 风扇控速若确实需要引脚 PWM，需重新从硬件层确认真实引脚。 */
+		 *   风扇实际接在 iso_gpio_30（nat_led_1 / 编号 131），复用为 pwm_1 (pwm3-1)。 */
 
-		pwm_0 { enable = <1>; clkout_div = <0xff>; clksrc_div = <1>; duty_rate = <0x32>; };
+		pwm_0 { enable = <0>; clkout_div = <0xff>; clksrc_div = <1>; duty_rate = <0x32>; };
 		pwm_1 { enable = <0>; clkout_div = <0xff>; clksrc_div = <1>; duty_rate = <0x32>; };
 		pwm_2 { enable = <0>; clkout_div = <0xff>; clksrc_div = <1>; duty_rate = <0x32>; };
-		pwm_3 { enable = <0>; clkout_div = <0xff>; clksrc_div = <1>; duty_rate = <0x32>; };
+		pwm_3 { enable = <1>; clkout_div = <0xff>; clksrc_div = <1>; duty_rate = <0x32>; };
 	};
 
 	/* ═══════════════════════════════════════════════════════════════════
@@ -959,14 +960,19 @@
 	 * ⚠ 若风扇仍无反应，第一个要复核的就是这里（基址选错会导致
 	 *   mux 写到了别的块）。
 	 */
-	pinctrl: pinctrl@1a000 {
+	pinctrl: pinctrl@7300 {
 		compatible = "realtek,rtd1295-iso-pinctrl";
-		reg = <0x1a000 0x97c>;
+		reg = <0x7300 0x40>;
 		status = "okay";
 
 		pwm0_pins: pwm0-pins {
 			pins = "iso_gpio_21";
 			function = "pwm_0";
+		};
+
+		pwm3_pins: pwm3-pins {
+			pins = "nat_led_1";
+			function = "pwm_1";
 		};
 	};
 
@@ -992,7 +998,7 @@
 		pwms = <&pwm 0 0x93f6>;
 		timer_target = <0x100000>;
 		fan_debounce = <0>;
-		status = "okay";
+		status = "disabled";
 	};
 
 	/* ═══════════════════════════════════════════════════════════════════
@@ -1229,7 +1235,6 @@
 			compatible = "realtek,rtd-dwc3";
 			reg = <0x13c00 0x200>;
 			interrupts = <GIC_SPI 21 IRQ_TYPE_LEVEL_HIGH>;
-			realtek,power-gpio = <&iso_gpio 31 GPIO_ACTIVE_HIGH>;
 			maximum-speed = "high-speed";
 			#address-cells = <1>;
 			#size-cells = <1>;
